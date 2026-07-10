@@ -1,0 +1,84 @@
+# project set up (food delivery order tracking)
+
+# customers can place orders - order have statuses (places -> preparing -> out for delivery -> delivered)
+
+# restaurants can update order status
+
+# basic jwt authentication
+
+# step 1
+
+## Go to start.spring.io to generate a project with these settings
+
+project : Maven
+Language : java
+spring boot : 3.2x
+java : 17
+
+## add these dependencies
+
+     spring web  {let's you build rest api endpoints; handle http request}
+     spring data jpa {handles database operations without the need of manual sql writing}
+     postgresql driver {connect java app and postgresql database}
+     spring security {handles authentication and protect endpoints so no just anyone can call them}
+     lombok {generates getters and setters and constructors}
+     validation {validate incomming request, preventbad data from reaching database}
+
+## extract, download and open in editor
+
+## go to application.properties and configure database
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/fooddelivery
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+## create the database in PostgresSQl
+
+go to terminal admin mode and run psql -U postgres
+CREATE DATABASE fooddelivery
+
+## now that we have the set up for the project, we need to now start with data models
+
+- we have 3 entities user, order, and order status
+
+## creating the repository which is the layer responsible for talking directly to the database
+
+## we ll first create an interface, which will contain method definition that spring use to manipulate or access db
+
+## next, we go into service layer which sits between controller and repository layers.
+
+## Controller -> Service -> Repository -> Database
+
+## http req/res -> bus logic -> database operations
+
+## ex : controller receives http request(post, get, put), passes data to service layer, retrun http responses
+
+## service contains all the business logic; ex when placing order , set order status to placed and stamp the time
+
+## talks to repository layer to save/ fetch data
+
+## repository only talks to database; just save, find, delete
+
+## service layer will manipulate data base by getting a final instance of orderRepository through which methods will
+
+## get to manipulate database by calling jpa methods that are equivalent to sql query
+
+## controller layer is the next step
+
+-- this class will be a front layer of the application. it will interact with the the service class when
+-- customer makes a request and then it will return a response to the user.
+-- spring will need a constructor to inject the service.
+-- @RestController tells Spring that this class handles http requests ; automatically convert json objects to json
+-- for every response.
+-- @RequestMapping("/api/orders") sets the base url for all endpoints.
+-- @ResponseEntity<Order> is a wrapper around the response. let s you control http status code
+-- @RequestBody tell spring to read the request and automatically convert json object into order object
+-- @PathVariable extract the value from the url itself
+-- @RequestParam extract the value from the query string after ?
+
+## now that the controllers are all working it is time to dockerize the project
+
+-- open docker and run ./mvnw clean package -DskipTests in terminal to build the .jar files.
+--
